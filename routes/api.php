@@ -43,6 +43,10 @@ Route::middleware(['tenant'])->group(function () {
 // start the auth student routes
 Route::post('/student/register', [StudentAuthController::class, 'studentRegister']);
 Route::post('/student/login', [StudentAuthController::class, 'loginStudent']);
+
+Route::post('/student/verify', [StudentAuthController::class, 'verifyOtp']);
+Route::post('/student/resend', [StudentAuthController::class, 'resendOtp']);
+
 // end the auth student routes
 
 //auth sanctum and tenant routes
